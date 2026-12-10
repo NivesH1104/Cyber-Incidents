@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>IncidentIQ | Cyber Incident Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=phase4-greedy-v2">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="IncidentIQ home">
+        <span class="brand-mark">I</span><span>incident<span class="brand-light">iq</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="incidents"><span class="nav-icon">▤</span>Incidents</button>
+      </nav>
+      <div class="workspace-label dsa-label">DATA STRUCTURES &amp; ALGORITHMS</div>
+      <nav class="main-nav" aria-label="DSA phases">
+        <button class="nav-item" data-view="phase1"><span class="nav-icon">⌘</span>Phase 1 <small>Linear structures</small></button>
+        <button class="nav-item" data-view="phase2"><span class="nav-icon">⌥</span>Phase 2 <small>Trees &amp; graphs</small></button>
+        <button class="nav-item" data-view="phase3"><span class="nav-icon">⌕</span>Phase 3 <small>Search &amp; sort</small></button>
+        <button class="nav-item" data-view="phase4"><span class="nav-icon">⚙</span>Phase 4 <small>Optimization</small></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>System operational</strong><span>Incident data stored locally</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb">Operations <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-right"><span class="live-status"><i></i> Live data</span><span class="avatar">IR</span></div>
+      </header>
+
+      <section class="page-content">
+        <section class="view active" id="view-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow">INCIDENT OPERATIONS</div><h1>Cyber incident overview</h1><p class="subheading">A clear view of incident activity, impact, and response.</p></div>
+            <button class="button primary" data-action="add"><span>＋</span> Add incident</button>
+          </div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="content-grid">
+            <section class="card table-card">
+              <div class="card-heading">
+                <div><h2>Recent incidents</h2><p>Latest records across all regions</p></div>
+                <button class="text-button" data-view="incidents">View all <span>→</span></button>
+              </div>
+              <div class="table-wrap"><table><thead><tr>
+                <th>ID</th><th>Country</th><th>Year</th><th>Target industry</th><th>Financial loss</th><th>Affected users</th><th>Resolution time</th><th></th>
+              </tr></thead><tbody id="recent-body"></tbody></table></div>
+            </section>
+            <section class="card impact-card">
+              <div class="card-heading"><div><h2>Impact snapshot</h2><p>Incident distribution by industry</p></div></div>
+              <div id="industry-breakdown" class="industry-breakdown"></div>
+              <div class="impact-note"><span class="note-icon">i</span><span>Insights are calculated from the incident records currently in your workspace.</span></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-incidents">
+          <div class="page-heading">
+            <div><div class="eyebrow">INCIDENT REGISTRY</div><h1>All incidents</h1><p class="subheading">Search, filter, and manage your incident records.</p></div>
+            <button class="button primary" data-action="add"><span>＋</span> Add incident</button>
+          </div>
+          <section class="card registry-card">
+            <div class="filterbar">
+              <label class="searchbox"><span>⌕</span><input id="search-input" type="search" placeholder="Search incidents..." aria-label="Search incidents"></label>
+              <select id="country-filter" aria-label="Filter by country"><option value="">All countries</option></select>
+              <select id="industry-filter" aria-label="Filter by industry"><option value="">All industries</option></select>
+              <select id="year-filter" aria-label="Filter by year"><option value="">All years</option></select>
+              <span class="result-count" id="result-count"></span>
+            </div>
+            <div class="table-wrap"><table class="incident-table"><thead><tr>
+              <th><button class="sort-button" data-sort="id">ID <span>↕</span></button></th>
+              <th><button class="sort-button" data-sort="country">Country <span>↕</span></button></th>
+              <th><button class="sort-button" data-sort="year">Year <span>↕</span></button></th>
+              <th><button class="sort-button" data-sort="industry">Target industry <span>↕</span></button></th>
+              <th><button class="sort-button" data-sort="financialLoss">Financial loss <span>↕</span></button></th>
+              <th><button class="sort-button" data-sort="affectedUsers">Affected users <span>↕</span></button></th>
+              <th><button class="sort-button" data-sort="resolutionTime">Resolution time <span>↕</span></button></th><th>Actions</th>
+            </tr></thead><tbody id="incidents-body"></tbody></table></div>
+            <div class="empty-state hidden" id="empty-state"><div class="empty-icon">▤</div><strong>No incidents found</strong><span>Try adjusting your search or filters.</span></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-phase1">
+          <div class="page-heading"><div><div class="eyebrow">DATA STRUCTURES &amp; ALGORITHMS · PHASE 1</div><h1>Core data handling</h1><p class="subheading">Apply linear structures and recursive analysis to real incident records.</p></div></div>
+          <div class="dsa-grid">
+            <section class="card dsa-card wide">
+              <div class="card-heading"><div><h2>Singly linked list</h2><p>HEAD → incident nodes connected by next pointers → NULL</p></div><span class="count-pill" id="linked-count"></span></div>
+              <div class="linked-list" id="linked-list"></div>
+              <div class="linked-controls">
+                <div class="linked-control-row">
+                  <button class="button secondary small" id="list-insert">Insert record</button>
+                  <button class="button secondary small" id="list-display">Display list</button>
+                  <button class="button secondary small" id="list-size">Get size</button>
+                  <div class="linked-record-control"><select id="list-update-select" aria-label="Select record to update"></select><button class="button secondary small" id="list-update">Update record</button></div>
+                  <div class="linked-record-control"><select id="list-delete-select" aria-label="Select record to delete"></select><button class="button secondary small" id="list-delete">Delete record</button></div>
+                </div>
+                <div class="inline-form linked-search-form">
+                  <select id="list-search-field" aria-label="Search field"><option value="country">Country</option><option value="year">Year</option><option value="industry">Target Industry</option><option value="financialLoss">Financial Loss</option><option value="affectedUsers">Affected Users</option><option value="resolutionTime">Resolution Time</option></select>
+                  <input id="list-search-value" placeholder="Search value" aria-label="Search value">
+                  <button class="button secondary small" id="list-search">Search record</button>
+                </div>
+                <div class="result-box hidden" id="list-result" aria-live="polite"></div>
+                <div class="linked-display hidden" id="list-display-output" aria-live="polite"></div>
+              </div>
+            </section>
+            <section class="card dsa-card">
+              <div class="card-heading"><div><h2>Incoming queue</h2><p>First in, first out incident processing</p></div><span class="count-pill" id="queue-count"></span></div>
+              <div class="queue-controls"><select id="queue-incident" aria-label="Select incident to enqueue"></select><button class="button secondary small" id="enqueue-button">Enqueue</button></div>
+              <div class="queue-visual" id="queue-list"></div>
+              <div class="queue-actions"><button class="button secondary small" id="dequeue-button">Dequeue front</button><button class="button secondary small" id="queue-peek">Peek</button><button class="button secondary small" id="queue-display">Display queue</button></div>
+              <div class="result-box hidden" id="queue-result" aria-live="polite"></div>
+            </section>
+            <section class="card dsa-card">
+              <div class="card-heading"><div><h2>Recent system actions stack</h2><p>Store recent system actions and perform LIFO operations.</p></div><span class="count-pill" id="stack-count"></span></div>
+              <div class="stack-controls"><input id="stack-action-input" placeholder="Action to push" aria-label="Action to push"><button class="button secondary small" id="stack-push">Push action</button></div>
+              <div id="stack-list" class="operation-list"></div>
+              <div class="queue-actions"><button class="button secondary small" id="stack-pop">Pop</button><button class="button secondary small" id="stack-peek">Peek</button><button class="button secondary small" id="stack-display">Display stack</button><button class="button secondary small" id="stack-clear">Clear stack</button></div>
+              <div class="result-box hidden" id="stack-result" aria-live="polite"></div>
+            </section>
+            <section class="card dsa-card wide">
+              <div class="card-heading"><div><h2>Stack-based expression handling</h2><p>Validate balanced brackets with a dedicated push/pop stack.</p></div></div>
+              <div class="inline-form"><input id="bracket-input" value="({[]})" aria-label="Enter expression"><button class="button secondary small" id="bracket-button">Validate expression</button></div>
+              <div id="bracket-operations" class="operation-trace"></div>
+              <div class="result-box" id="bracket-result" aria-live="polite">Enter an expression to validate.</div>
+            </section>
+            <section class="card dsa-card wide">
+              <div class="card-heading"><div><h2>Recursive threat analysis</h2><p>Apply recursive processing to the incident records.</p></div></div>
+              <div class="algorithm-form recursion-controls">
+                <label for="recursion-operation">Select recursive operation</label>
+                <select id="recursion-operation"><option value="count">Count Total Incidents</option><option value="loss">Calculate Total Financial Loss</option><option value="users">Calculate Total Affected Users</option><option value="time">Calculate Total Resolution Time</option><option value="maxLoss">Find Maximum Financial Loss</option></select>
+                <button class="button secondary small" id="run-recursion">Run recursion</button>
+              </div>
+              <div class="recursion-grid" id="recursion-grid"></div>
+              <div class="result-box" id="recursion-result" aria-live="polite">Choose an operation to recursively analyze the linked-list records.</div>
+              <div class="phase-status">
+                <div class="card-heading"><div><h2>Phase 1 status</h2><p>Core data handling using linear structures</p></div><span class="count-pill" id="phase-completion">100% complete</span></div>
+                <div class="status-checklist"><span>✓ Singly linked list · Insert, display, search, update, delete</span><span>✓ Queue · Enqueue, dequeue, peek</span><span>✓ Stack · Push, pop, peek, LIFO</span><span>✓ Stack-based expression handling · Balanced / unbalanced</span><span>✓ Recursion · Recursive incident analysis</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-phase2">
+          <div class="page-heading"><div><div class="eyebrow">DATA STRUCTURES &amp; ALGORITHMS · PHASE 2</div><h1>Trees &amp; graphs</h1><p class="subheading">Explore incident loss values with binary trees and country–industry relationships with graph traversal.</p></div></div>
+          <div class="dsa-grid">
+            <section class="card dsa-card"><div class="card-heading"><div><h2>Binary Tree</h2><p>Incidents inserted level by level · node value is resolution time (hours)</p></div><span class="count-pill" id="binary-tree-count"></span></div><div class="tree-summary" id="binary-tree-summary"></div><div class="tree-viewport"><div class="tree-canvas" id="binary-tree-visualization"></div></div></section>
+            <section class="card dsa-card"><div class="card-heading"><div><h2>Binary Search Tree (BST)</h2><p>Financial loss key · equal values share one node</p></div><span class="count-pill" id="bst-count"></span></div><div class="bst-controls"><select id="bst-insert-record" aria-label="Incident to insert into BST"></select><button class="button secondary small" id="bst-insert">Insert incident</button><input id="bst-search-value" type="number" min="0" step="any" placeholder="Financial loss" aria-label="Search financial loss"><button class="button secondary small" id="bst-search">Search</button></div><div class="result-box bst-result" id="bst-search-result" aria-live="polite">Search the BST by financial loss to see its comparison path.</div><div class="tree-viewport"><div class="tree-canvas" id="bst-visualization"></div></div></section>
+            <section class="card dsa-card"><div class="card-heading"><div><h2>BST Traversals</h2><p>Financial-loss BST · dataset has no separate attack-type field</p></div></div><div class="phase2-buttons traversal-buttons"><button class="button secondary small" data-traversal="inorder">Inorder Traversal</button></div><div class="tree-viewport bst-inorder-viewport"><div class="tree-canvas" id="bst-inorder-visualization"></div></div><div id="bst-traversal-summary" class="tree-summary">Inorder traversal follows Left → Root → Right.</div><div id="bst-traversal-results" class="phase2-results"></div></section>
+            <section class="card dsa-card graph-card wide"><div class="card-heading"><div><h2>Graph Visualization</h2><p>Actual undirected connections between countries and target industries</p></div><span class="count-pill" id="graph-count"></span></div><div class="graph-controls phase2-graph-controls"><label for="graph-start">Starting node</label><select id="graph-start"></select><button class="button secondary small" id="graph-bfs">BFS (Breadth-First Search)</button><button class="button secondary small" id="graph-dfs">DFS (Depth-First Search)</button></div><div class="graph-layout"><div class="graph-visual-viewport"><div class="graph-visual" id="graph-visual"></div></div><div class="graph-list-wrap"><h3>Adjacency list</h3><div id="graph-list" class="graph-list"></div></div></div><div id="graph-result" class="result-box graph-result" aria-live="polite">Choose a starting country or industry, then run BFS or DFS.</div></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-phase3">
+          <div class="page-heading"><div><div class="eyebrow">DATA STRUCTURES &amp; ALGORITHMS · PHASE 3</div><h1>Search &amp; sort</h1><p class="subheading">Run classic algorithms directly against real incident records.</p></div></div>
+          <div class="dsa-grid">
+            <section class="card dsa-card"><div class="card-heading"><div><h2>Linear search</h2><p>Find text and categorical field values</p></div></div><div class="algorithm-form"><select id="linear-field"><option value="country">Country</option><option value="year">Year</option><option value="industry">Target industry</option></select><input id="linear-query" placeholder="Search value"><button class="button secondary small" id="linear-run">Search</button></div><div id="linear-results" class="algorithm-results"></div></section>
+            <section class="card dsa-card"><div class="card-heading"><div><h2>Binary search</h2><p>Find exact values in an ordered numeric field</p></div></div><div class="algorithm-form"><select id="binary-field"><option value="financialLoss">Financial loss</option><option value="affectedUsers">Affected users</option><option value="resolutionTime">Resolution time</option><option value="year">Year</option></select><input id="binary-query" type="number" min="0" step="any" placeholder="Exact numeric value"><button class="button secondary small" id="binary-run">Search</button></div><div id="binary-results" class="algorithm-results"></div></section>
+            <section class="card dsa-card wide"><div class="card-heading"><div><h2>Sorting algorithms</h2><p>Order records with Merge Sort or Insertion Sort — no built-in sort</p></div></div><div class="algorithm-form sort-form"><select id="sort-field"><option value="financialLoss">Financial loss</option><option value="affectedUsers">Affected users</option><option value="resolutionTime">Resolution time</option><option value="year">Year</option></select><select id="sort-algorithm"><option value="merge">Merge Sort</option><option value="insertion">Insertion Sort</option></select><select id="sort-direction"><option value="desc">Highest first</option><option value="asc">Lowest first</option></select><button class="button secondary small" id="sort-run">Sort records</button></div><div id="sort-results" class="algorithm-results"></div></section>
+            <section class="card dsa-card wide"><div class="card-heading"><div><h2>Priority processing</h2><p>Calculated score from financial loss, affected users, and resolution time; no stored severity</p></div><button class="button secondary small" id="priority-run">Calculate priorities</button></div><div id="priority-results" class="priority-list"></div></section>
+            <section class="card dsa-card wide"><div class="card-heading"><div><h2>Analyze</h2><p>Interactive cyber threat analysis calculated from the current incident records.</p></div></div>
+              <div class="phase3-analysis-controls" aria-label="Analyze filters">
+                <label>Year<select id="analysis-year-filter"><option value="">All years</option></select></label>
+                <label>Country<select id="analysis-country-filter"><option value="">All countries</option></select></label>
+                <label>Target industry<select id="analysis-industry-filter"><option value="">All industries</option></select></label>
+                <button class="button secondary small" id="analysis-reset-filters" type="button">Reset filters</button>
+              </div>
+              <div id="phase3-analysis" class="phase3-analysis">
+                <div class="analysis-metrics" id="analysis-metrics"></div>
+                <div class="analysis-charts">
+                  <section class="analysis-panel"><div class="analysis-panel-heading"><div><h3>Financial Loss Analysis</h3><p>Highest-loss incidents by default; use the selector to change order.</p></div><label>Order<select id="analysis-loss-order"><option value="desc">Highest to lowest</option><option value="asc">Lowest to highest</option></select></label></div><div id="analysis-loss-chart"></div></section>
+                  <section class="analysis-panel"><div class="analysis-panel-heading"><div><h3>Resolution Time Analysis</h3><p>Compare incident resolution times and their average.</p></div><label>Order<select id="analysis-resolution-order"><option value="desc">Longest to shortest</option><option value="asc">Shortest to longest</option></select></label></div><div id="analysis-resolution-chart"></div></section>
+                  <section class="analysis-panel"><h3>Affected Users Analysis</h3><p class="analysis-panel-note">Incidents with the most affected users.</p><div id="analysis-users-chart"></div></section>
+                </div>
+                <section class="analysis-panel"><div class="analysis-panel-heading"><div><h3>Country and Industry Analysis</h3><p>Totals and averages are calculated from the filtered records.</p></div><div class="analysis-group-controls"><label>Analyze<select id="analysis-group-by"><option value="country">Countries</option><option value="industry">Target industries</option></select></label><label>Sort by<select id="analysis-group-sort"><option value="count">Incident count</option><option value="financialLoss">Financial loss</option><option value="affectedUsers">Affected users</option><option value="resolutionTime">Average resolution time</option></select></label></div></div><div class="analysis-table-wrap"><table class="analysis-table"><thead><tr><th>Country / Industry</th><th>Incidents</th><th>% of total</th><th>Financial loss</th><th>Affected users</th><th>Avg. resolution</th></tr></thead><tbody id="analysis-group-results"></tbody></table></div></section>
+                <section class="analysis-risk"><div class="analysis-panel-heading"><div><h3>Threat Risk Insights</h3><p>Rule-based analysis of available records; this is not a prediction or detection engine.</p></div></div><div class="analysis-risk-rules"><strong>Classification rules (either threshold is sufficient):</strong> High: financial loss ≥ $10M or affected users ≥ 75,000. Medium: financial loss ≥ $5M or affected users ≥ 25,000, unless High. Otherwise Low. Missing numeric values are not treated as threshold matches.</div><div id="analysis-risk-results"></div></section>
+                <section class="analysis-panel"><h3>Key Findings</h3><div id="analysis-findings"></div></section>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-phase4">
+          <div class="page-heading"><div><div class="eyebrow">DATA STRUCTURES &amp; ALGORITHMS · PHASE 4</div><h1>Phase 4 – Optimization and Advanced Algorithms</h1></div></div>
+          <section class="card resource-card phase4-resource-card"><div class="phase4-controls"><label class="resource-input">Response-hour budget<input id="resource-limit" type="number" min="0" max="2000" step="1" value="18"></label><label class="resource-input">Maximum incidents<input id="phase4-max-incidents" type="number" min="0" step="1" value="11"></label><label class="resource-input">Greedy criterion<select id="greedy-criterion"><option value="impact">Combined impact per response hour</option><option value="resolutionTime">Shortest resolution time</option></select></label></div></section>
+          <div class="dsa-grid optimization-grid">
+            <section class="card dsa-card phase4-greedy-card"><div class="card-heading"><div><h2>Greedy Algorithm</h2><p>Selects incidents by the chosen priority while respecting both limits; it is a heuristic.</p></div></div><button class="button secondary small" id="phase4-run-greedy">Run Greedy</button><div id="greedy-results" class="optimization-results"></div></section>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="incident-dialog" class="modal">
+    <form id="incident-form" novalidate>
+      <div class="modal-heading"><div><div class="eyebrow" id="form-eyebrow">INCIDENT RECORD</div><h2 id="form-title">Add incident</h2></div><button type="button" class="icon-button" data-close aria-label="Close dialog">×</button></div>
+      <input type="hidden" id="record-id">
+      <div class="form-grid">
+        <label>Country<input id="field-country" required maxlength="80" autocomplete="country-name"><small class="field-error" id="error-country"></small></label>
+        <label>Year<input id="field-year" type="number" required min="2015" max="2024" step="1"><small class="field-error" id="error-year"></small></label>
+        <label>Target industry<input id="field-industry" required maxlength="80"><small class="field-error" id="error-industry"></small></label>
+        <label>Financial loss <span>(Million USD)</span><input id="field-loss" type="number" required min="0" step="any"><small class="field-error" id="error-loss"></small></label>
+        <label>Affected users<input id="field-users" type="number" required min="0" step="1"><small class="field-error" id="error-users"></small></label>
+        <label>Resolution time <span>(hours)</span><input id="field-resolution" type="number" required min="0" step="any"><small class="field-error" id="error-resolution"></small></label>
+      </div>
+      <div class="modal-footer"><button type="button" class="button secondary" data-close>Cancel</button><button type="submit" class="button primary" id="save-incident">Save incident</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=phase4-greedy"></script>
+</body>
+</html>
